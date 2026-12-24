@@ -14,12 +14,13 @@ public interface CustomerService {
     CustomerResponse getCustomerById(Long customerId);
     CustomerResponse addCustomer(CustomerRequest request);
     CustomerResponse updateCustomer(Long customerId, CustomerRequest request);
-    String deleteCustomer(Long customerId);
+    void deleteCustomer(Long customerId);
     Page<CustomerResponse> getAllCustomers(Pageable pageable);
 
     //filter customer by status
     List<CustomerResponse> getCustomerByStatus(String status);
 
     CustomerResponse updateCustomer(Long customerId,CustomerUpdateRequest request);
+    Page<CustomerResponse> searchCustomer(String keyword,Pageable pageable);
 
 }

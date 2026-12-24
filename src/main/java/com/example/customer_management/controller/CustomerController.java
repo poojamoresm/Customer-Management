@@ -48,9 +48,9 @@ public class CustomerController {
 
     //Delete endpoint to delete a customer by ID
     @DeleteMapping("/deleteCustomer/{customerId}")
-    public ResponseEntity<String> deleteCustomer(@PathVariable Long customerId) {
-
-        return ResponseEntity.ok(service.deleteCustomer(customerId));
+    public void deleteCustomer(@PathVariable Long customerId) {
+       // return ResponseEntity.ok(service.deleteCustomer(customerId));
+        service.deleteCustomer(customerId);
     }
 
     //Get endpoint to retrieve all customers with pagination
@@ -66,10 +66,15 @@ public class CustomerController {
         return ResponseEntity.ok(service.getCustomerByStatus(status));
     }
 
-    @PatchMapping("/updateCustomer/{customerId}")
+    @PatchMapping("/patchupdateCustomer/{customerId}")
     public ResponseEntity<CustomerResponse> updatecustomerRequest(@PathVariable Long customerId, @Valid @RequestBody CustomerUpdateRequest request){
 
         CustomerResponse response = service.updateCustomer(customerId, request);
+        return ResponseEntity.ok(response);
+    }
+    @GetMapping("/searchCustomer")
+    public  ResponseEntity<Page<CustomerResponse>> searchCustomer(@RequestParam String keyword,Pageable pageable){
+        Page<CustomerResponse> response = service.searchCustomer(keyword, pageable);
         return ResponseEntity.ok(response);
     }
 }

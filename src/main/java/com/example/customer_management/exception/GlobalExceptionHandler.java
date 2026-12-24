@@ -10,13 +10,13 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(CustomerNotFoundException.class)
-    public ResponseEntity<String> handleCustomerNotFoundException(CustomerNotFoundException exception){
+    public ResponseEntity<String> handleCustomerNotFoundException(CustomerNotFoundException exception) {
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND).body(exception.getMessage());
     }
 
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<String> handleMethodArgumentNotValidException(MethodArgumentNotValidException exception){
+    public ResponseEntity<String> handleMethodArgumentNotValidException(MethodArgumentNotValidException exception) {
 
         String errorMessage = exception.getBindingResult()
                 .getFieldErrors()
@@ -26,4 +26,10 @@ public class GlobalExceptionHandler {
                 .orElse("Invalid request input");
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(errorMessage);
     }
+
+    @ExceptionHandler(DublicateCustomerException.class)
+    public ResponseEntity<String> handleDublicateCustomerException(DublicateCustomerException exception) {
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(exception.getMessage());
+    }
+
 }

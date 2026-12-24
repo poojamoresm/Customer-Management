@@ -5,6 +5,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @NoArgsConstructor
 @AllArgsConstructor
 @Getter
@@ -17,4 +19,6 @@ public class CustomerUpdateRequest {
     private String email;
     private String status;
     private String accountNumber;
+    private List<AddressUpdateRequest> addressUpdateRequestList;
+
 }

@@ -8,6 +8,8 @@ import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
+import java.util.List;
+
 @Setter
 @Getter
 @AllArgsConstructor
@@ -26,4 +28,6 @@ public class CustomerRequest {
     @NotBlank(message = "Account number is required")
     @Pattern(regexp = "^[0-9]{10}$", message = "Account number must be 10 digits")
     private String accountNumber;
+
+    private List<AddressRequest> addressRequestList;
 }
